@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno Pinheiro — Website Pessoal</title>
+  <meta name="description" content="Doutorando em Química (Físico-Química) · Termodinâmica & Biorrefinarias." />
+
+  <!-- Tipografia Inter (com fallbacks do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN (sem necessidade de build para GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            petrol: {
+              50: '#f0f9fa',
+              100: '#d8f0f3',
+              200: '#b6e1e7',
+              300: '#84cbd5',
+              400: '#4cadbc',
+              500: '#3191a1',
+              600: '#297686',
+              700: '#27606e',
+              800: '#27505c',
+              900: '#24444f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Aplicação imediata do tema guardado para evitar cintilação inicial -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('site-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        // Ignora caso o armazenamento local esteja bloqueado
+      }
+    })();
+  </script>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased selection:bg-petrol-200 selection:text-petrol-900 dark:selection:bg-petrol-800 dark:selection:text-petrol-100 transition-colors duration-200 overflow-x-hidden">
+
+  <!-- Ligação de acessibilidade para saltar diretamente para o conteúdo -->
+  <a
+    href="#conteudo-principal"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-petrol-700 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-petrol-300"
+  >
+    Saltar para o conteúdo principal
+  </a>
+
+  <!-- Barra de navegação fixa -->
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 dark:border-stone-800/80 bg-stone-50/90 dark:bg-stone-950/90 backdrop-blur-md">
+    <nav
+      aria-label="Navegação principal"
+      class="mx-auto flex w-full max-w-4xl items-center justify-between px-4 sm:px-6 py-3.5"
+    >
+      <a
+        href="#inicio"
+        id="nav-brand"
+        class="text-sm sm:text-base font-semibold tracking-tight text-stone-900 dark:text-stone-50 hover:text-petrol-700 dark:hover:text-petrol-300 transition-colors rounded-md px-1 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+      >
+        Bruno Pinheiro
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-2">
+        <a
+          href="#sobre"
+          class="hidden sm:inline-block rounded-lg px-3 py-2 text-sm text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/70 hover:text-stone-900 dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+        >
+          Sobre
+        </a>
+        <a
+          href="#projetos"
+          class="rounded-lg px-2.5 sm:px-3 py-2 text-sm text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/70 hover:text-stone-900 dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+        >
+          Publicações
+        </a>
+        <a
+          href="#notas"
+          class="rounded-lg px-2.5 sm:px-3 py-2 text-sm text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/70 hover:text-stone-900 dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+        >
+          Percurso
+        </a>
+        <a
+          href="#contacto"
+          class="hidden md:inline-block rounded-lg px-3 py-2 text-sm text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/70 hover:text-stone-900 dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+        >
+          Contacto
+        </a>
+
+        <!-- Alternador de tema claro / escuro -->
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Alternar entre tema claro e escuro"
+          aria-pressed="false"
+          class="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-200 hover:border-petrol-400 dark:hover:border-petrol-600 hover:text-petrol-700 dark:hover:text-petrol-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+        >
+          <!-- Ícone Lua (mostrado no tema claro) -->
+          <svg
+            id="icon-moon"
+            class="h-4 w-4 dark:hidden"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <!-- Ícone Sol (mostrado no tema escuro) -->
+          <svg
+            id="icon-sun"
+            class="hidden h-4 w-4 dark:block"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main id="conteudo-principal" class="mx-auto w-full max-w-4xl px-4 sm:px-6">
+
+    <!-- Secção de apresentação (Hero) -->
+    <section id="inicio" class="py-16 sm:py-24 border-b border-stone-200/80 dark:border-stone-800/80">
+      <p
+        id="hero-eyebrow"
+        class="text-xs sm:text-sm font-medium uppercase tracking-widest text-petrol-700 dark:text-petrol-300"
+      ></p>
+
+      <h1
+        id="hero-name"
+        class="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-stone-50 leading-tight"
+      ></h1>
+
+      <p
+        id="hero-description"
+        class="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-stone-600 dark:text-stone-300"
+      ></p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="#projetos"
+          id="hero-cta-primary"
+          class="inline-flex items-center justify-center rounded-xl bg-petrol-700 px-5 py-3 text-sm font-medium text-white shadow-sm hover:bg-petrol-800 dark:bg-petrol-600 dark:hover:bg-petrol-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 dark:focus-visible:ring-offset-stone-950"
+        ></a>
+        <a
+          href="#contacto"
+          id="hero-cta-secondary"
+          class="inline-flex items-center justify-center rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-5 py-3 text-sm font-medium text-stone-800 dark:text-stone-100 hover:border-petrol-400 dark:hover:border-petrol-500 hover:text-petrol-700 dark:hover:text-petrol-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+        ></a>
+      </div>
+    </section>
+
+    <!-- Secção Sobre mim -->
+    <section id="sobre" class="py-16 sm:py-20 border-b border-stone-200/80 dark:border-stone-800/80">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+        <div class="md:col-span-4">
+          <h2
+            id="about-title"
+            class="text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50"
+          ></h2>
+          <p
+            id="about-location"
+            class="mt-2 text-sm text-stone-500 dark:text-stone-400"
+          ></p>
+        </div>
+
+        <div class="md:col-span-8 space-y-4">
+          <div id="about-paragraphs" class="space-y-4 text-base leading-relaxed text-stone-600 dark:text-stone-300"></div>
+          <ul id="about-skills" class="pt-3 flex flex-wrap gap-2" aria-label="Áreas e ferramentas principais"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secção Projetos com filtros por categoria -->
+    <section id="projetos" class="py-16 sm:py-20 border-b border-stone-200/80 dark:border-stone-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2
+            id="projects-title"
+            class="text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50"
+          ></h2>
+          <p
+            id="projects-subtitle"
+            class="mt-1.5 text-sm sm:text-base text-stone-600 dark:text-stone-300"
+          ></p>
+        </div>
+
+        <!-- Filtros de categoria gerados dinamicamente -->
+        <div
+          id="project-filters"
+          role="group"
+          aria-label="Filtrar projetos por categoria"
+          class="flex flex-wrap gap-2"
+        ></div>
+      </div>
+
+      <div
+        id="projects-grid"
+        class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5"
+      ></div>
+    </section>
+
+    <!-- Secção Notas / Artigos recentes -->
+    <section id="notas" class="py-16 sm:py-20 border-b border-stone-200/80 dark:border-stone-800/80">
+      <div>
+        <h2
+          id="notes-title"
+          class="text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50"
+        ></h2>
+        <p
+          id="notes-subtitle"
+          class="mt-1.5 text-sm sm:text-base text-stone-600 dark:text-stone-300"
+        ></p>
+      </div>
+
+      <div id="notes-list" class="mt-8 divide-y divide-stone-200/80 dark:divide-stone-800/80 rounded-2xl border border-stone-200/80 dark:border-stone-800/80 bg-white dark:bg-stone-900/60"></div>
+    </section>
+
+    <!-- Secção Contacto -->
+    <section id="contacto" class="py-16 sm:py-20">
+      <div class="rounded-2xl border border-stone-200/80 dark:border-stone-800/80 bg-white dark:bg-stone-900/60 p-6 sm:p-10">
+        <h2
+          id="contact-title"
+          class="text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50"
+        ></h2>
+        <p
+          id="contact-description"
+          class="mt-2 max-w-xl text-base leading-relaxed text-stone-600 dark:text-stone-300"
+        ></p>
+
+        <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="inline-flex items-center justify-between gap-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-4 py-3 text-sm">
+            <a
+              id="contact-email-link"
+              href="mailto:ola@exemplo.pt"
+              class="font-medium text-stone-900 dark:text-stone-100 hover:text-petrol-700 dark:hover:text-petrol-300 transition-colors break-all"
+            ></a>
+          </div>
+
+          <button
+            type="button"
+            id="copy-email-btn"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-petrol-700 px-4 py-3 text-sm font-medium text-white hover:bg-petrol-800 dark:bg-petrol-600 dark:hover:bg-petrol-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <span id="copy-email-label">Copiar email</span>
+          </button>
+        </div>
+
+        <p
+          id="copy-feedback"
+          role="status"
+          aria-live="polite"
+          class="mt-2.5 min-h-[1.25rem] text-xs font-medium text-petrol-700 dark:text-petrol-300"
+        ></p>
+
+        <div id="social-links" class="mt-6 flex flex-wrap items-center gap-3 pt-6 border-t border-stone-200/80 dark:border-stone-800/80"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-stone-200/80 dark:border-stone-800/80 py-8">
+    <div class="mx-auto flex w-full max-w-4xl flex-col sm:flex-row items-center justify-between gap-2 px-4 sm:px-6 text-xs text-stone-500 dark:text-stone-400">
+      <p id="footer-text"></p>
+      <p id="footer-note"></p>
+    </div>
+  </footer>
+
+  <!-- Modal acessível para leitura de notas/artigos -->
+  <div
+    id="note-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-stone-950/60 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="modal-meta" class="text-xs font-medium text-petrol-700 dark:text-petrol-300"></p>
+          <h3 id="modal-title" class="mt-1.5 text-xl sm:text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50"></h3>
+        </div>
+        <button
+          type="button"
+          id="modal-close"
+          aria-label="Fechar detalhes"
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-stone-900 dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+        >
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="mt-6 space-y-4 text-base leading-relaxed text-stone-700 dark:text-stone-300"></div>
+
+      <div class="mt-8 pt-5 border-t border-stone-200/80 dark:border-stone-800/80 flex justify-end">
+        <button
+          type="button"
+          id="modal-close-bottom"
+          class="rounded-xl border border-stone-300 dark:border-stone-700 px-4 py-2.5 text-sm font-medium text-stone-700 dark:text-stone-200 hover:border-petrol-400 dark:hover:border-petrol-500 hover:text-petrol-700 dark:hover:text-petrol-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500"
+        >
+          Fechar leitura
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * CONFIGURAÇÃO CENTRAL DO WEBSITE
+     * Edita apenas este objeto para personalizar todo o conteúdo do site.
+     */
+    const SITE_CONFIG = {
+      meta: {
+        title: 'Bruno Pinheiro — Website Pessoal',
+        description:
+          'Bruno Daniel André Pinheiro · Doutorando em Química (Físico-Química) · Termodinâmica & Biorrefinarias.',
+      },
+      hero: {
+        eyebrow: 'Porto, Portugal · Disponível para mobilidade internacional',
+        name: 'Bruno Pinheiro',
+        description:
+          'Bruno Daniel André Pinheiro — Doutorando em Química (Físico-Química) · Termodinâmica & Biorrefinarias.',
+        primaryButtonLabel: 'Ver publicações & projetos',
+        secondaryButtonLabel: 'Entrar em contacto',
+      },
+      about: {
+        title: 'Sobre mim',
+        location: 'Porto, Portugal (disponível para mobilidade internacional)',
+        paragraphs: [
+          'Mais de 8 anos de experiência em investigação científica na Faculdade de Ciências da Universidade do Porto (FCUP / CIQUP / IMS) e no CICECO (Universidade de Aveiro), com licenciatura em Química (minor em Física), mestrado em Química e doutoramento em Química a aguardar defesa de tese ("Determination of environmental mobility properties of organic compounds").',
+          'Autor de 8 artigos científicos e 1 capítulo de livro, revisor científico para 2 revistas indexadas (Journal of Cannabis Research e Measurement), com 15 comunicações orais e 12 pósteres em conferências, organização de eventos científicos (ICCT 2025 e MEDICTA 2023, incluindo design do logótipo) e coorientação de estudantes.',
+        ],
+        skills: [
+          'Termodinâmica',
+          'Biorrefinarias',
+          'DSC',
+          'Método estático',
+          'Efusão de Knudsen',
+          'DES & NADES',
+          'LC-MS / GC-MS / HPLC',
+          'FTIR / XRD / UV-vis',
+        ],
+      },
+      projectsSection: {
+        title: 'Publicações & Investigação',
+        subtitle: 'Artigos científicos, capítulo de livro, dissertação e projetos de investigação.',
+        allFilterLabel: 'Todas',
+        codeLabel: 'Ver DOI',
+        demoLabel: 'Ligação',
+        items: [
+          {
+            title: 'Static apparatus for vapour pressure measurements',
+            category: 'Artigos',
+            year: '2026',
+            summary: 'B.D.A. Pinheiro · Nature Reviews Chemistry (2026).',
+            tags: ['Nature Reviews Chemistry', 'Pressão de vapor'],
+            codeUrl: 'https://doi.org/10.1038/s41570-026-00876-x',
+            demoUrl: '',
+          },
+          {
+            title:
+              'Exploring the Volatility, Phase Transitions, and Solubility Properties of Five Halogenated Benzaldehydes',
+            category: 'Artigos',
+            year: '2025',
+            summary: 'A.R.R.P. Almeida, B.D.A. Pinheiro, M.J.S. Monte · Molecules, 30(7) (2025) 1551.',
+            tags: ['Molecules', 'Volatilidade', 'Solubilidade'],
+            codeUrl: 'https://doi.org/10.3390/molecules30071551',
+            demoUrl: '',
+          },
+          {
+            title:
+              'Research on the volatility, phase transitions and thermodynamic stability of five organochlorine compounds',
+            category: 'Artigos',
+            year: '2024',
+            summary: 'A.R.R.P. Almeida, B.D.A. Pinheiro, M.J.S. Monte · Chemosphere, 351 (2024) 141224.',
+            tags: ['Chemosphere', 'Organoclorados'],
+            codeUrl: 'https://doi.org/10.1016/j.chemosphere.2024.141224',
+            demoUrl: '',
+          },
+          {
+            title: 'Phase Transitions Equilibria of Five Dichlorinated Substituted Benzenes',
+            category: 'Artigos',
+            year: '2023',
+            summary: 'A.R.R.P. Almeida, B.D.A. Pinheiro, M.J.S. Monte · Molecules, 28 (2023) 1590.',
+            tags: ['Molecules', 'Transições de fase'],
+            codeUrl: 'https://doi.org/10.3390/molecules28041590',
+            demoUrl: '',
+          },
+          {
+            title: 'Phase transitions properties of N,N-dimethyl-4-nitroaniline',
+            category: 'Artigos',
+            year: '2023',
+            summary:
+              'B.D.A. Pinheiro, A.R.R.P. Almeida, M.J.S. Monte · U Porto Journal of Engineering, 9(5) (2023) 77-88.',
+            tags: ['U Porto Journal of Engineering'],
+            codeUrl: 'https://doi.org/10.24840/2183-6493_009-005_002176',
+            demoUrl: '',
+          },
+          {
+            title: 'Study on the Volatility of Four Benzaldehydes',
+            category: 'Artigos',
+            year: '2022',
+            summary:
+              'A.R.R.P. Almeida, B.D.A. Pinheiro, A.I.M.C. Lobo Ferreira, M.J.S. Monte · Thermochimica Acta, 717 (2022) 179357.',
+            tags: ['Thermochimica Acta', 'Benzaldeídos'],
+            codeUrl: 'https://doi.org/10.1016/j.tca.2022.179357',
+            demoUrl: '',
+          },
+          {
+            title: 'Thermodynamic Stability of Fenclorim and Clopyralid',
+            category: 'Artigos',
+            year: '2022',
+            summary:
+              'A.R.R.P. Almeida, B.D.A. Pinheiro, A.I.M.C. Lobo Ferreira, M.J.S. Monte · Molecules, 27 (2022) 39.',
+            tags: ['Molecules', 'Agroquímicos'],
+            codeUrl: 'https://doi.org/10.3390/molecules27010039',
+            demoUrl: '',
+          },
+          {
+            title: 'Thermodynamic Properties of Moldy-Musty Contaminants of Wine',
+            category: 'Artigos',
+            year: '2019',
+            summary:
+              'A.R.R.P. Almeida, B.D.A. Pinheiro, C.F.R.A.C. Lima, A.F.L.O.M. Santos, A.C.S. Ferreira, F.A.A. Paz, M.J.S. Monte · J. Chem. Eng. Data, 64 (2019) 4741-4753.',
+            tags: ['J. Chem. Eng. Data', 'Contaminantes vínicos'],
+            codeUrl: 'https://doi.org/10.1021/acs.jced.9b00062',
+            demoUrl: '',
+          },
+          {
+            title:
+              "Legislator's Plague: How history of science can explain the struggles of universal pandemic responses",
+            category: 'Capítulo de Livro',
+            year: '2022',
+            summary: 'J. Ferraz-Caetano, B.D.A. Pinheiro · IGI Global (2022) 47-59.',
+            tags: ['IGI Global', 'História da Ciência'],
+            codeUrl: 'https://doi.org/10.4018/978-1-7998-7987-9',
+            demoUrl: '',
+          },
+          {
+            title: 'Thermodynamic study on the volatility and phase transition of benzene derivatives',
+            category: 'Tese',
+            year: '2017',
+            summary: 'Dissertação de Mestrado, FCUP (2017).',
+            tags: ['Dissertação de Mestrado', 'FCUP'],
+            codeUrl: '',
+            demoUrl: '',
+          },
+          {
+            title: 'Projeto BIOVINO (CICECO, 2019–2021)',
+            category: 'Biorrefinarias & Projetos',
+            year: '2019–2021',
+            summary:
+              'Valorização de vides com solventes eutéticos profundos (DES e NADES) à base de cloreto de colina para extração de flavonoides/antocianinas e recuperação de açúcares de hemicelulose.',
+            tags: ['CICECO', 'DES & NADES', 'Biorrefinarias'],
+            codeUrl: '',
+            demoUrl: '',
+          },
+        ],
+      },
+      notesSection: {
+        title: 'Percurso & Competências',
+        subtitle: 'Resumo académico, técnico e de serviço científico. Seleciona um item para abrir os detalhes.',
+        readLabel: 'Ver detalhes',
+        items: [
+          {
+            id: 'formacao-academica',
+            title: 'Formação académica (FCUP)',
+            date: '2011 – presente',
+            readingTime: 'Universidade do Porto',
+            excerpt:
+              'Doutoramento, Mestrado e Licenciatura em Química (minor em Física) na Faculdade de Ciências da Universidade do Porto.',
+            content: [
+              'Doutoramento em Química (2022 – presente, a aguardar defesa de tese): "Determination of environmental mobility properties of organic compounds", Faculdade de Ciências da Universidade do Porto (FCUP).',
+              'Mestrado em Química (2015–2017): "Thermodynamic study on the volatility and phase transition of benzene derivatives", FCUP.',
+              'Licenciatura em Química com minor em Física (2011–2015), FCUP.',
+            ],
+          },
+          {
+            id: 'experiencia-investigacao',
+            title: 'Experiência de investigação (CIQUP/IMS e CICECO)',
+            date: '2016 – presente',
+            readingTime: '8+ anos de investigação',
+            excerpt:
+              'Termodinâmica de compostos orgânicos e agroquímicos no CIQUP/IMS e valorização de biomassa vitícola no CICECO.',
+            content: [
+              'Investigador de Doutoramento no CIQUP / IMS (FCUP, 2022 – presente): determinação experimental de propriedades termodinâmicas de compostos orgânicos (maioritariamente ligados à indústria agroquímica) e expansão/ajuste de modelo preditivo.',
+              'Bolseiro de Investigação no CICECO (Universidade de Aveiro, 2019–2021, projeto BIOVINO): aplicação de solventes eutéticos profundos (DES e NADES) à base de cloreto de colina na desconstrução lenhocelulósica de vides, extração de flavonoides/antocianinas e recuperação de açúcares de hemicelulose.',
+              'Bolseiro no projeto SAM (CIQUP/IMS, 2018–2019), investigador de mestrado (2017–2018) e estágio extracurricular (2016) em volatilidade, combustão e transições de fase.',
+            ],
+          },
+          {
+            id: 'competencias-tecnicas',
+            title: 'Competências técnicas e instrumentação',
+            date: 'Laboratório & Análise',
+            readingTime: 'Termodinâmica & Biorrefinarias',
+            excerpt:
+              'DSC, método estático com manómetros de capacitância, efusão de Knudsen, LC-MS, GC-MS, HPLC, FTIR, XRD, Karl-Fischer, TG, UV-vis, DES/NADES e Response Surface Methodology.',
+            content: [
+              'Análise térmica e pressões de vapor: DSC, capacidades caloríficas, método estático com manómetros de capacitância e efusão de Knudsen (perda de massa).',
+              'Caracterização e análise instrumental: LC-MS, GC-MS, HPLC, FTIR, XRD, titulação colorimétrica Karl-Fischer, TG e espectroscopia UV-vis.',
+              'Biorrefinarias e planeamento experimental: síntese e aplicação de DES e NADES, extração de compostos de valor acrescentado (antocianinas), ensaios de solubilidade (shake flask) e Response Surface Methodology (RSM).',
+            ],
+          },
+          {
+            id: 'organizacao-cientifica',
+            title: 'Organização de eventos científicos (ICCT 2025 e MEDICTA 2023)',
+            date: '2023 & 2025',
+            readingTime: 'Porto, Portugal',
+            excerpt:
+              'Comissão Organizadora Local da 27th IUPAC ICCT 2025 e apoio à organização da MEDICTA 2023 (incluindo design do logótipo).',
+            content: [
+              'Membro da Comissão Organizadora Local da 27th IUPAC International Conference on Chemical Thermodynamics (ICCT 2025), realizada no Porto em julho de 2025.',
+              'Apoio à organização da 16th Mediterranean Conference on Calorimetry and Thermal Analysis (MEDICTA 2023), realizada no Porto em julho de 2023, incluindo a criação do logótipo oficial do evento.',
+            ],
+          },
+          {
+            id: 'revisao-coorientacao-divulgacao',
+            title: 'Revisão científica, coorientação e divulgação',
+            date: 'Serviço à comunidade',
+            readingTime: '2 revistas indexadas',
+            excerpt:
+              'Revisor em Journal of Cannabis Research e Measurement, coorientação de estudantes e participação regular em iniciativas de divulgação.',
+            content: [
+              'Revisor científico (peer-reviewer) nas áreas de Termodinâmica e Instrumentação/Medição para as revistas indexadas Journal of Cannabis Research e Measurement.',
+              'Coorientação de estudantes do ensino secundário e tecnológico em estágios e escolas de verão (Chemistry and Biochemistry School 2023 e 2024, Lycée Français International do Porto e Colégio Internato dos Carvalhos).',
+              'Participação regular como monitor no Dia Aberto da FCUP, Mostra da Universidade do Porto e Universidade Júnior.',
+            ],
+          },
+        ],
+      },
+      contact: {
+        title: 'Contacto',
+        description:
+          'Para colaborações científicas, oportunidades internacionais ou contacto profissional, envia um email ou consulta os perfis académicos abaixo.',
+        email: 'brunodapinheiro@gmail.com',
+        copyButtonLabel: 'Copiar email',
+        copiedFeedback: 'Endereço de email copiado para a área de transferência.',
+        copyFallbackFeedback: 'Não foi possível copiar automaticamente. Seleciona o endereço manualmente.',
+        socials: [
+          {
+            label: 'ORCID: 0000-0003-0076-445X',
+            url: 'https://orcid.org/0000-0003-0076-445X',
+          },
+          {
+            label: 'LinkedIn: brunodapinheiro',
+            url: 'https://www.linkedin.com/in/brunodapinheiro',
+          },
+        ],
+      },
+      footer: {
+        copyright: '© 2026 Bruno Daniel André Pinheiro',
+        note: 'Porto, Portugal · Publicável no GitHub Pages',
+      },
+    };
+
+    /**
+     * Cria um elemento HTML com classes e texto de forma segura (sem injeção de HTML arbitrário).
+     */
+    function createEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (typeof text === 'string') el.textContent = text;
+      return el;
+    }
+
+    /**
+     * Inicializa o alternador de tema claro/escuro com persistência em localStorage.
+     */
+    function setupThemeToggle() {
+      const toggleBtn = document.getElementById('theme-toggle');
+      if (!toggleBtn) return;
+
+      const syncPressed = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        toggleBtn.setAttribute('aria-pressed', String(isDark));
+      };
+
+      syncPressed();
+
+      toggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        syncPressed();
+        try {
+          localStorage.setItem('site-theme', isDark ? 'dark' : 'light');
+        } catch (err) {
+          // Ignora erros de armazenamento em modos privados restritivos
+        }
+      });
+    }
+
+    /**
+     * Preenche cabeçalho, secção Hero, Sobre mim, Contacto e Rodapé a partir de SITE_CONFIG.
+     */
+    function renderStaticSections() {
+      document.title = SITE_CONFIG.meta.title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', SITE_CONFIG.meta.description);
+
+      document.getElementById('nav-brand').textContent = SITE_CONFIG.hero.name;
+      document.getElementById('hero-eyebrow').textContent = SITE_CONFIG.hero.eyebrow;
+      document.getElementById('hero-name').textContent = SITE_CONFIG.hero.name;
+      document.getElementById('hero-description').textContent = SITE_CONFIG.hero.description;
+      document.getElementById('hero-cta-primary').textContent = SITE_CONFIG.hero.primaryButtonLabel;
+      document.getElementById('hero-cta-secondary').textContent = SITE_CONFIG.hero.secondaryButtonLabel;
+
+      document.getElementById('about-title').textContent = SITE_CONFIG.about.title;
+      document.getElementById('about-location').textContent = SITE_CONFIG.about.location;
+
+      const paragraphsContainer = document.getElementById('about-paragraphs');
+      paragraphsContainer.innerHTML = '';
+      SITE_CONFIG.about.paragraphs.forEach((paragraph) => {
+        paragraphsContainer.appendChild(createEl('p', '', paragraph));
+      });
+
+      const skillsContainer = document.getElementById('about-skills');
+      skillsContainer.innerHTML = '';
+      SITE_CONFIG.about.skills.forEach((skill) => {
+        skillsContainer.appendChild(
+          createEl(
+            'li',
+            'rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 px-3 py-1.5 text-xs font-medium text-stone-700 dark:text-stone-300',
+            skill
+          )
+        );
+      });
+
+      document.getElementById('contact-title').textContent = SITE_CONFIG.contact.title;
+      document.getElementById('contact-description').textContent = SITE_CONFIG.contact.description;
+
+      const emailLink = document.getElementById('contact-email-link');
+      emailLink.textContent = SITE_CONFIG.contact.email;
+      emailLink.setAttribute('href', `mailto:${SITE_CONFIG.contact.email}`);
+      document.getElementById('copy-email-label').textContent = SITE_CONFIG.contact.copyButtonLabel;
+
+      const socialsContainer = document.getElementById('social-links');
+      socialsContainer.innerHTML = '';
+      SITE_CONFIG.contact.socials.forEach((social) => {
+        const link = createEl(
+          'a',
+          'inline-flex items-center gap-1.5 rounded-xl border border-stone-200 dark:border-stone-700 px-4 py-2.5 text-sm font-medium text-stone-700 dark:text-stone-200 hover:border-petrol-400 dark:hover:border-petrol-500 hover:text-petrol-700 dark:hover:text-petrol-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500',
+          social.label
+        );
+        link.href = social.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+
+        const arrow = createEl('span', 'text-xs opacity-70', '↗');
+        arrow.setAttribute('aria-hidden', 'true');
+        link.appendChild(arrow);
+
+        socialsContainer.appendChild(link);
+      });
+
+      document.getElementById('footer-text').textContent = SITE_CONFIG.footer.copyright;
+      document.getElementById('footer-note').textContent = SITE_CONFIG.footer.note;
+    }
+
+    /**
+     * Renderiza os filtros de categoria e a grelha de projetos.
+     */
+    function setupProjects() {
+      const { title, subtitle, allFilterLabel, codeLabel, demoLabel, items } = SITE_CONFIG.projectsSection;
+      document.getElementById('projects-title').textContent = title;
+      document.getElementById('projects-subtitle').textContent = subtitle;
+
+      const filtersEl = document.getElementById('project-filters');
+      const gridEl = document.getElementById('projects-grid');
+
+      const categories = [allFilterLabel, ...new Set(items.map((item) => item.category))];
+      let activeCategory = allFilterLabel;
+
+      function renderFilterButtons() {
+        filtersEl.innerHTML = '';
+        categories.forEach((category) => {
+          const isActive = category === activeCategory;
+          const btn = createEl(
+            'button',
+            isActive
+              ? 'rounded-xl bg-petrol-700 dark:bg-petrol-600 px-3.5 py-2 text-xs sm:text-sm font-medium text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500'
+              : 'rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 px-3.5 py-2 text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 hover:border-petrol-400 dark:hover:border-petrol-600 hover:text-petrol-700 dark:hover:text-petrol-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500',
+            category
+          );
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.addEventListener('click', () => {
+            activeCategory = category;
+            renderFilterButtons();
+            renderCards();
+          });
+          filtersEl.appendChild(btn);
+        });
+      }
+
+      function renderCards() {
+        gridEl.innerHTML = '';
+        const filtered =
+          activeCategory === allFilterLabel
+            ? items
+            : items.filter((item) => item.category === activeCategory);
+
+        filtered.forEach((project) => {
+          const card = createEl(
+            'article',
+            'flex flex-col justify-between rounded-2xl border border-stone-200/80 dark:border-stone-800/80 bg-white dark:bg-stone-900/60 p-6 hover:border-petrol-300 dark:hover:border-petrol-700 transition-colors'
+          );
+
+          const top = createEl('div', '');
+          const metaRow = createEl('div', 'flex items-center justify-between gap-2 text-xs');
+          metaRow.appendChild(
+            createEl('span', 'font-medium text-petrol-700 dark:text-petrol-300', project.category)
+          );
+          metaRow.appendChild(
+            createEl('span', 'text-stone-400 dark:text-stone-500 tabular-nums', project.year)
+          );
+
+          const heading = createEl(
+            'h3',
+            'mt-2.5 text-lg font-semibold tracking-tight text-stone-900 dark:text-stone-50',
+            project.title
+          );
+          const summary = createEl(
+            'p',
+            'mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-300',
+            project.summary
+          );
+
+          top.appendChild(metaRow);
+          top.appendChild(heading);
+          top.appendChild(summary);
+
+          if (Array.isArray(project.tags) && project.tags.length > 0) {
+            const tagsList = createEl('ul', 'mt-4 flex flex-wrap gap-1.5');
+            project.tags.forEach((tag) => {
+              tagsList.appendChild(
+                createEl(
+                  'li',
+                  'rounded-md bg-stone-100 dark:bg-stone-800/90 px-2 py-1 text-xs text-stone-600 dark:text-stone-300',
+                  tag
+                )
+              );
+            });
+            top.appendChild(tagsList);
+          }
+
+          const linksRow = createEl('div', 'mt-6 flex flex-wrap items-center gap-4 pt-4 border-t border-stone-100 dark:border-stone-800/80 text-sm');
+
+          if (project.codeUrl) {
+            const codeLink = createEl(
+              'a',
+              'font-medium text-stone-700 dark:text-stone-200 hover:text-petrol-700 dark:hover:text-petrol-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500 rounded',
+              `${codeLabel} ↗`
+            );
+            codeLink.href = project.codeUrl;
+            codeLink.target = '_blank';
+            codeLink.rel = 'noopener noreferrer';
+            linksRow.appendChild(codeLink);
+          }
+
+          if (project.demoUrl) {
+            const demoLink = createEl(
+              'a',
+              'font-medium text-petrol-700 dark:text-petrol-300 hover:text-petrol-800 dark:hover:text-petrol-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500 rounded',
+              `${demoLabel} ↗`
+            );
+            demoLink.href = project.demoUrl;
+            demoLink.target = '_blank';
+            demoLink.rel = 'noopener noreferrer';
+            linksRow.appendChild(demoLink);
+          }
+
+          card.appendChild(top);
+          card.appendChild(linksRow);
+          gridEl.appendChild(card);
+        });
+      }
+
+      renderFilterButtons();
+      renderCards();
+    }
+
+    /**
+     * Configura a lista de notas recentes e o modal de leitura acessível.
+     */
+    function setupNotesAndModal() {
+      const { title, subtitle, readLabel, items } = SITE_CONFIG.notesSection;
+      document.getElementById('notes-title').textContent = title;
+      document.getElementById('notes-subtitle').textContent = subtitle;
+
+      const listEl = document.getElementById('notes-list');
+      const modal = document.getElementById('note-modal');
+      const modalMeta = document.getElementById('modal-meta');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const closeBtn = document.getElementById('modal-close');
+      const closeBottomBtn = document.getElementById('modal-close-bottom');
+
+      let lastTrigger = null;
+
+      function openNote(note, triggerEl) {
+        lastTrigger = triggerEl || null;
+        modalMeta.textContent = `${note.date} · ${note.readingTime}`;
+        modalTitle.textContent = note.title;
+        modalBody.innerHTML = '';
+
+        note.content.forEach((paragraph) => {
+          modalBody.appendChild(createEl('p', '', paragraph));
+        });
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        if (modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      listEl.innerHTML = '';
+      items.forEach((note) => {
+        const row = createEl('article', 'p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4');
+        const info = createEl('div', 'min-w-0');
+        const meta = createEl(
+          'p',
+          'text-xs text-stone-500 dark:text-stone-400',
+          `${note.date} · ${note.readingTime}`
+        );
+        const heading = createEl(
+          'h3',
+          'mt-1 text-base sm:text-lg font-semibold tracking-tight text-stone-900 dark:text-stone-50',
+          note.title
+        );
+        const excerpt = createEl(
+          'p',
+          'mt-1 text-sm text-stone-600 dark:text-stone-300 line-clamp-2',
+          note.excerpt
+        );
+
+        info.appendChild(meta);
+        info.appendChild(heading);
+        info.appendChild(excerpt);
+
+        const openBtn = createEl(
+          'button',
+          'shrink-0 self-start sm:self-center rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 px-4 py-2.5 text-sm font-medium text-petrol-700 dark:text-petrol-300 hover:border-petrol-400 dark:hover:border-petrol-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol-500',
+          readLabel
+        );
+        openBtn.type = 'button';
+        openBtn.addEventListener('click', () => openNote(note, openBtn));
+
+        row.appendChild(info);
+        row.appendChild(openBtn);
+        listEl.appendChild(row);
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      closeBottomBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeModal();
+        }
+      });
+    }
+
+    /**
+     * Configura o botão para copiar o endereço de email usando execCommand
+     * (compatível com iframes e publicações estáticas).
+     */
+    function setupCopyEmail() {
+      const btn = document.getElementById('copy-email-btn');
+      const feedback = document.getElementById('copy-feedback');
+      let clearTimer = null;
+
+      btn.addEventListener('click', () => {
+        const email = SITE_CONFIG.contact.email;
+        let copied = false;
+
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.top = '-9999px';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.focus();
+          temp.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(temp);
+        } catch (err) {
+          copied = false;
+        }
+
+        feedback.textContent = copied
+          ? SITE_CONFIG.contact.copiedFeedback
+          : SITE_CONFIG.contact.copyFallbackFeedback;
+
+        if (clearTimer) clearTimeout(clearTimer);
+        clearTimer = setTimeout(() => {
+          feedback.textContent = '';
+        }, 4000);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        setupThemeToggle();
+        renderStaticSections();
+        setupProjects();
+        setupNotesAndModal();
+        setupCopyEmail();
+      } catch (err) {
+        console.error('Erro ao inicializar o website:', err);
+      }
+    });
+  </script>
+</body>
+</html>
